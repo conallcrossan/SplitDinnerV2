@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split Dinner - Bill Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#3498db">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('service-worker.js')
+            .then(function(registration) {
+              console.log('ServiceWorker registration successful with scope: ', registration.scope);
+            }, function(err) {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+        });
+      }
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Split Dinner</h1>
+            <p>Fair bill splitting made simple</p>
+        </header>
+
+        <main class="main-content">
+            <!-- People Management Section -->
+            <section class="people-section">
+                <h2>People</h2>
+                <div class="add-person">
+                    <input type="text" id="person-name" placeholder="Enter person's name" />
+                    <button id="add-person-btn">Add Person</button>
+                </div>
+                <div id="people-list" class="people-list">
+                    <!-- People will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Receipt Items Section -->
+            <section class="items-section">
+                <h2>Receipt Items</h2>
+                <div class="add-item">
+                    <input type="text" id="item-name" placeholder="Item name" />
+                    <input type="number" id="item-price" placeholder="Price" step="0.01" min="0" />
+                    <button id="add-item-btn">Add Item</button>
+                </div>
+                <div id="items-list" class="items-list">
+                    <!-- Items will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Bill Calculations Section -->
+            <section class="calculations-section">
+                <h2>Bill Calculations</h2>
+                <div class="calculation-inputs">
+                    <div class="input-group">
+                        <label for="tip-percent">Tip %:</label>
+                        <input type="number" id="tip-percent" value="20" step="0.1" min="0" max="100" />
+                    </div>
+                    <div class="input-group">
+                        <label for="tax-percent">Tax %:</label>
+                        <input type="number" id="tax-percent" value="6.5" step="0.01" min="0" max="100" />
+                    </div>
+                    <div class="input-group">
+                        <label for="discount-percent">Discount %:</label>
+                        <input type="number" id="discount-percent" value="35" step="0.01" min="0" max="100" />
+                    </div>
+                </div>
+                
+                <!-- Bill Summary -->
+                <div class="bill-summary">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tax:</span>
+                        <span id="tax-amount">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Discount:</span>
+                        <span id="discount-amount">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Tip:</span>
+                        <span id="tip-amount">$0.00</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total:</span>
+                        <span id="total-amount">$0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Individual Results Section -->
+            <section class="results-section">
+                <h2>Individual Totals</h2>
+                <div id="individual-results" class="individual-results">
+                    <!-- Individual person results will be displayed here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

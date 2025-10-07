@@ -1,0 +1,17 @@
+{
+  "name": "splitdinnerv2",
+  "version": "1.0.0",
+  "description": "A simple desktop application for splitting restaurant bills fairly among friends",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["electron", "bill-splitter", "restaurant", "desktop-app"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^37.2.6"
+  }
+}
